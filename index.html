@@ -1,0 +1,344 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>safar.v0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--black:#07080a;--dark:#0e1014;--rust:#b85c28;--gold:#d4943a;--dust:#b8aa90;--muted:#6a6e7a;--soft:#a0a4b0;--light:#ebe8e2}
+    html{scroll-behavior:smooth}
+    body{background:var(--black);color:var(--light);font-family:'Inter',sans-serif;font-weight:300;overflow-x:hidden;line-height:1.7}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.5rem 3rem;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(to bottom,rgba(7,8,10,0.9),transparent)}
+    .nav-logo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:var(--dust);letter-spacing:0.04em}
+    .nav-links{display:flex;gap:2.5rem}
+    .nav-links a{font-size:0.7rem;letter-spacing:0.25em;color:var(--muted);text-decoration:none;text-transform:lowercase;transition:color 0.3s}
+    .nav-links a:hover{color:var(--light)}
+
+    /* HERO - mountain pass road */
+    .hero{position:relative;height:100vh;min-height:640px;overflow:hidden;background:#0d1520}
+    .hero-img{
+      position:absolute;inset:0;
+      background:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=90&auto=format&fit=crop') center 55%/cover no-repeat;
+      animation:slowzoom 20s ease-in-out infinite alternate
+    }
+    @keyframes slowzoom{0%{transform:scale(1.0)}100%{transform:scale(1.08)}}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(7,8,10,0.3) 0%,rgba(7,8,10,0.15) 30%,rgba(7,8,10,0.6) 68%,rgba(7,8,10,1) 100%)}
+    .hero-content{position:relative;z-index:10;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:9vh;text-align:center;padding:0 1rem 9vh}
+    .hero-eyebrow{font-size:0.66rem;letter-spacing:0.55em;color:var(--gold);text-transform:lowercase;margin-bottom:1.4rem}
+    .hero-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.18;color:var(--light);margin-bottom:0.9rem}
+    .hero-sub{font-size:0.8rem;letter-spacing:0.28em;color:var(--dust);margin-bottom:3.5rem}
+    .hero-scroll{font-size:0.65rem;letter-spacing:0.35em;color:var(--muted);text-decoration:none;text-transform:lowercase;display:flex;flex-direction:column;align-items:center;gap:0.6rem;animation:bob 3s ease-in-out infinite}
+    .hero-scroll::after{content:'';width:1px;height:48px;background:linear-gradient(to bottom,var(--muted),transparent)}
+    @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+    /* ABOUT - RE Himalayan 450 on road, no face */
+    .about{display:grid;grid-template-columns:1fr 1fr;min-height:85vh}
+    .about-img{
+      background:
+        url('https://images.unsplash.com/photo-1767273133482-c1312aaf9f8e?w=900&q=85&auto=format&fit=crop') center 50%/cover;
+      min-height:450px;background-color:#1a1a14
+    }
+    .about-text{background:var(--dark);padding:5rem 4.5rem;display:flex;flex-direction:column;justify-content:center}
+    .label{font-size:0.63rem;letter-spacing:0.42em;color:var(--rust);margin-bottom:1.6rem;display:block;text-transform:lowercase}
+    .about-text h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.8rem,2.8vw,2.7rem);font-weight:300;line-height:1.38;margin-bottom:1.6rem;color:var(--light)}
+    .about-text p{font-size:0.88rem;color:var(--muted);line-height:1.9;max-width:420px}
+
+    /* PILLARS */
+    .pillars-section{background:var(--black);padding:6rem 3rem}
+    .section-header{max-width:1100px;margin:0 auto 3rem;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #141820;padding-bottom:1.5rem}
+    .section-header span{font-size:0.63rem;letter-spacing:0.42em;color:var(--rust);text-transform:lowercase}
+    .section-header p{font-size:0.78rem;color:var(--muted);max-width:340px;text-align:right;line-height:1.6}
+    .pillars-grid{display:grid;grid-template-columns:repeat(4,1fr);max-width:1100px;margin:0 auto;border:1px solid #141820}
+    .pillar{padding:2.8rem 2.2rem;border-right:1px solid #141820;transition:background 0.4s}
+    .pillar:hover{background:rgba(184,92,40,0.04)}
+    .pillar:last-child{border-right:none}
+    .pillar-num{font-size:0.6rem;letter-spacing:0.35em;color:var(--rust);margin-bottom:2rem;display:block}
+    .pillar h3{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:400;color:var(--light);margin-bottom:0.9rem}
+    .pillar p{font-size:0.82rem;color:var(--muted);line-height:1.82}
+
+    /* PLACES slider */
+    .places{background:var(--dark);padding:5rem 3rem}
+    .places-header{max-width:1100px;margin:0 auto 2.5rem;display:flex;justify-content:space-between;align-items:center}
+    .places-header .label{margin-bottom:0}
+    .places-nav{display:flex;gap:0.5rem;align-items:center}
+    .places-nav button{width:38px;height:38px;border:1px solid #252a38;background:transparent;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.3s;font-size:1rem;flex-shrink:0}
+    .places-nav button:hover{border-color:var(--dust);color:var(--light)}
+    .places-nav button:disabled{opacity:0.25;cursor:default}
+    .places-slider-wrap{max-width:1100px;margin:0 auto;overflow:hidden}
+    .places-strip{display:flex;gap:3px;transition:transform 0.5s cubic-bezier(0.4,0,0.2,1);will-change:transform}
+    .place-card{position:relative;overflow:hidden;background:#111418;flex:0 0 calc(25% - 2.25px);height:400px}
+    .place-card img{width:100%;height:100%;object-fit:cover;transition:transform 0.7s ease,filter 0.4s;filter:brightness(0.72) saturate(0.9)}
+    .place-card:hover img{transform:scale(1.06);filter:brightness(0.9) saturate(1.05)}
+    .place-card-label{position:absolute;bottom:0;left:0;right:0;padding:1.2rem 1.4rem;background:linear-gradient(to top,rgba(7,8,10,0.9),transparent);font-size:0.68rem;letter-spacing:0.3em;color:var(--dust);text-transform:lowercase}
+
+    /* ROAD */
+    .road{position:relative;height:75vh;min-height:500px;overflow:hidden;display:flex;align-items:center;background:#0a0d08}
+    /* Western Ghats winding road */
+    .road-img{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1591155974507-b1438fa51dc9?w=1920&q=85&auto=format&fit=crop') center/cover no-repeat}
+    .road-overlay{position:absolute;inset:0;background:linear-gradient(105deg,rgba(7,8,10,0.96) 0%,rgba(7,8,10,0.65) 45%,rgba(7,8,10,0.05) 100%)}
+    .road-content{position:relative;z-index:5;padding:0 5rem;max-width:580px}
+    .road-content h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(2rem,3.8vw,3.2rem);line-height:1.3;margin-bottom:1.2rem;color:var(--light)}
+    .road-content p{font-size:0.86rem;color:var(--soft);margin-bottom:2.2rem;line-height:1.9;max-width:400px}
+    .route-tags{display:flex;flex-wrap:wrap;gap:0.5rem}
+    .route-tags span{font-size:0.68rem;letter-spacing:0.14em;padding:0.38rem 1rem;border:1px solid #222630;color:var(--muted);transition:all 0.3s;cursor:default}
+    .route-tags span:hover{border-color:var(--dust);color:var(--dust)}
+    .route-more{color:var(--rust)!important;border-color:transparent!important;padding-left:0!important}
+
+    /* JOURNAL */
+    .journal{background:var(--black);padding:7rem 3rem}
+    .journal-inner{max-width:800px;margin:0 auto}
+    .journal-intro{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4rem;padding-bottom:2rem;border-bottom:1px solid #141820}
+    .journal-intro h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(1.5rem,2.8vw,2.2rem);color:var(--light);max-width:400px;line-height:1.4}
+    .journal-intro p{font-size:0.82rem;color:var(--muted);max-width:260px;text-align:right;line-height:1.85}
+    .journal-entries{display:flex;flex-direction:column}
+    .journal-entry{display:grid;grid-template-columns:60px 1fr;gap:2rem;padding:2rem 0;border-bottom:1px solid #141820;cursor:default}
+    .journal-entry:hover .entry-text{color:var(--light)}
+    .entry-num{font-size:0.6rem;letter-spacing:0.3em;color:var(--rust);padding-top:0.3rem}
+    .entry-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1rem,2vw,1.28rem);color:var(--soft);line-height:1.72;transition:color 0.3s}
+
+    /* GYM */
+    .gym{position:relative;height:65vh;min-height:440px;overflow:hidden;display:flex;align-items:flex-end;background:#0a0808}
+    /* Indian gym — dumbbell rack, no face */
+    .gym-img{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=1920&q=80&auto=format&fit=crop') center 35%/cover no-repeat;filter:brightness(0.42) contrast(1.18) saturate(0.55)}
+    .gym-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,8,10,1) 0%,rgba(7,8,10,0.5) 40%,rgba(7,8,10,0.05) 100%)}
+    .gym-content{position:relative;z-index:5;padding:0 5rem 4.5rem;max-width:640px}
+    .gym-content p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.4rem,3vw,2.1rem);color:var(--light);line-height:1.5;font-weight:300}
+
+    /* FIND ME */
+    .find-me{background:var(--dark);padding:7rem 2rem;text-align:center}
+    .find-me .label{margin:0 auto 2rem}
+    .find-me h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(1.5rem,3.5vw,2.6rem);margin-bottom:0.8rem;color:var(--light)}
+    .find-me .sub{font-size:0.82rem;color:var(--muted);margin-bottom:3.5rem;letter-spacing:0.05em}
+    .insta-btn{display:inline-flex;align-items:center;gap:0.7rem;text-decoration:none;color:var(--light);font-size:0.78rem;letter-spacing:0.28em;border:1px solid #252a38;padding:1.1rem 2.8rem;transition:all 0.3s;text-transform:lowercase}
+    .insta-btn:hover{border-color:var(--rust);color:var(--rust);background:rgba(184,92,40,0.05)}
+
+    footer{background:var(--black);border-top:1px solid #101318;padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center}
+    footer p{font-size:0.66rem;letter-spacing:0.18em;color:#252830}
+    .f-logo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:#252830}
+
+    @media(max-width:900px){
+      .pillars-grid{grid-template-columns:1fr 1fr}
+      .pillar:nth-child(2){border-right:none}
+      .place-card{flex:0 0 calc(50% - 1.5px);height:240px}
+      .section-header,.places-header{flex-direction:column;gap:1rem;align-items:flex-start}
+      .section-header p,.places-header p{text-align:left}
+    }
+    @media(max-width:768px){
+      .about{grid-template-columns:1fr}
+      .about-img{min-height:300px}
+      .about-text{padding:3rem 2rem}
+      .road-content,.gym-content{padding:0 2rem 3rem}
+      nav{padding:1.2rem 1.5rem}
+      .nav-links{gap:1.4rem}
+      footer{flex-direction:column;gap:0.5rem;text-align:center;padding:1.5rem}
+      .pillars-section,.journal,.road,.places{padding-left:1.5rem;padding-right:1.5rem}
+      .journal-intro{flex-direction:column;gap:1.5rem}
+      .journal-intro p{text-align:left;max-width:100%}
+      .journal-entry{grid-template-columns:45px 1fr;gap:1.2rem}
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-logo">safar.v0</span>
+    <div class="nav-links">
+      <a href="#places">places</a>
+      <a href="#journal">journal</a>
+      <a href="#find">find me</a>
+    </div>
+  </nav>
+
+  <!-- HERO — open mountain road -->
+  <section class="hero">
+    <div class="hero-img"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">safar.v0</span>
+      <h1 class="hero-title">somewhere between<br/>who i was<br/>and who i'm becoming.</h1>
+      <p class="hero-sub">riding through it.</p>
+      <a href="#about" class="hero-scroll">scroll</a>
+    </div>
+  </section>
+
+  <!-- ABOUT — motorcycle on road, no face -->
+  <section class="about" id="about">
+    <div class="about-img"></div>
+    <div class="about-text">
+      <span class="label">&#8212; about</span>
+      <h2>No face.<br/>No destination.<br/>Just the road and what it teaches.</h2>
+      <p>A solo rider documenting India — the roads, the silences, the weight rooms, and the things most people carry but never say. Every post is a mile covered. Every caption is something processed.</p>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section class="pillars-section">
+    <div class="section-header">
+      <span>&#8212; what this is</span>
+      <p>Four things that shape every post on this page.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar">
+        <span class="pillar-num">01</span>
+        <h3>Safar</h3>
+        <p>Solo rides across India. Coastal roads, hill passes, valley descents. The places and what they quietly reveal.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-num">02</span>
+        <h3>Confessions</h3>
+        <p>Honest observations about solitude, longing, and the emotional reality most people scroll past.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-num">03</span>
+        <h3>Build</h3>
+        <p>The gym as discipline and therapy. The body as a project. Progress documented without performance.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-num">04</span>
+        <h3>Khaamoshi</h3>
+        <p>Silence. The kind found at 5am on an empty highway, or at 2am with too many thoughts.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLACES -->
+  <section class="places" id="places">
+    <div class="places-header">
+      <span class="label">&#8212; places</span>
+      <div class="places-nav">
+        <button id="prev-btn" onclick="slidePlaces(-1)" disabled aria-label="Previous">&#8592;</button>
+        <button id="next-btn" onclick="slidePlaces(1)" aria-label="Next">&#8594;</button>
+      </div>
+    </div>
+    <div class="places-slider-wrap">
+    <div class="places-strip" id="places-strip">
+      <!-- Udupi — Karnataka coast -->
+      <div class="place-card">
+        <img
+          src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=900&q=85&auto=format&fit=crop"
+          alt="Udupi coast Karnataka"/>
+        <div class="place-card-label">Udupi</div>
+      </div>
+      <!-- Araku Valley — Andhra green hills -->
+      <div class="place-card">
+        <img
+          src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600&q=80&auto=format&fit=crop"
+          alt="Araku Valley green hills"/>
+        <div class="place-card-label">Araku</div>
+      </div>
+      <!-- Goa — beach and palms -->
+      <div class="place-card">
+        <img
+          src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=600&q=80&auto=format&fit=crop"
+          alt="Goa beach"/>
+        <div class="place-card-label">Goa</div>
+      </div>
+      <!-- Alibaug — coastal Maharashtra -->
+      <div class="place-card">
+        <img
+          src="https://images.unsplash.com/photo-1596895111956-bf1cf0599ce5?w=600&q=80&auto=format&fit=crop"
+          alt="Alibaug coast"/>
+        <div class="place-card-label">Alibaug</div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ROAD -->
+  <section class="road" id="road">
+    <div class="road-img"></div>
+    <div class="road-overlay"></div>
+    <div class="road-content">
+      <span class="label">&#8212; the bike</span>
+      <h2>Royal Enfield<br/>Himalayan 450.</h2>
+      <p>Built for passes and bad roads. Ridden by someone who needed a reason to keep moving. Every kilometre logged here.</p>
+      <div class="route-tags">
+        <span>Udupi</span>
+        <span>Alibaug</span>
+        <span>Goa</span>
+        <span>Araku</span>
+        <span class="route-more">more routes coming &#8594;</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNAL -->
+  <section class="journal" id="journal">
+    <div class="journal-inner">
+      <div class="journal-intro">
+        <h2>Things observed.<br/>Rarely said aloud.</h2>
+        <p>Not a diary. Not a thread. Honest notes from someone processing life through movement.</p>
+      </div>
+      <div class="journal-entries">
+        <div class="journal-entry">
+          <span class="entry-num">001</span>
+          <p class="entry-text">Travelling alone doesn't get easier. You just get better at sitting with yourself.</p>
+        </div>
+        <div class="journal-entry">
+          <span class="entry-num">002</span>
+          <p class="entry-text">The gym at 6am is the only hour the noise stops. That's the actual reason I go.</p>
+        </div>
+        <div class="journal-entry">
+          <span class="entry-num">003</span>
+          <p class="entry-text">Araku Valley was stunning. I still felt like something was missing. Both things were true.</p>
+        </div>
+        <div class="journal-entry">
+          <span class="entry-num">004</span>
+          <p class="entry-text">There's a kind of loneliness that doesn't go away with company. The road has been more useful than most conversations.</p>
+        </div>
+        <div class="journal-entry">
+          <span class="entry-num">005</span>
+          <p class="entry-text">v0. This is the version still figuring it out. Not a finished product. Not pretending to be.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GYM -->
+  <section class="gym">
+    <div class="gym-img"></div>
+    <div class="gym-overlay"></div>
+    <div class="gym-content">
+      <span class="label">&#8212; the build</span>
+      <p>Discipline is showing up when there's no motivation left. That's the only kind worth documenting.</p>
+    </div>
+  </section>
+
+  <!-- FIND ME -->
+  <section class="find-me" id="find">
+    <span class="label">&#8212; find me</span>
+    <h2>No face. One journey.<br/>Everything honest.</h2>
+    <p class="sub">Follow the road on Instagram.</p>
+    <a class="insta-btn" href="https://instagram.com/safar.v0" target="_blank">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      safar.v0
+    </a>
+  </section>
+
+  <footer>
+    <span class="f-logo">safar.v0</span>
+    <p>&#169; 2026 &nbsp;&middot;&nbsp; v0. unfinished. in motion.</p>
+  </footer>
+
+  <script>
+    var current = 0;
+    function slidePlaces(dir) {
+      var strip = document.getElementById('places-strip');
+      var cards = strip.querySelectorAll('.place-card');
+      var total = cards.length;
+      var visible = window.innerWidth <= 900 ? 2 : 4;
+      var max = total - visible;
+      current = Math.max(0, Math.min(current + dir, max));
+      var cardWidth = cards[0].offsetWidth + 3;
+      strip.style.transform = 'translateX(-' + (current * cardWidth) + 'px)';
+      document.getElementById('prev-btn').disabled = current === 0;
+      document.getElementById('next-btn').disabled = current >= max;
+    }
+    window.addEventListener('resize', function() { current = 0; slidePlaces(0); });
+  </script>
+</body>
+</html>
